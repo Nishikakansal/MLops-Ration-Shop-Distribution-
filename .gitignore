@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+mlruns/
+mlartifacts/
+data/processed/
+.check/
+docs/
+.DS_Store
