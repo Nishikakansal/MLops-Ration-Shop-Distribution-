@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 params = load_params()
 
 
-# 1. Load dataset
+# Load dataset
 
 raw_path = ROOT / params["paths"]["raw_train"]
 clean_path = ROOT / params["paths"]["clean_train"]
@@ -39,14 +39,14 @@ X = df[features]
 y = df[target]
 
 
-# 2. Calculate original dataset SHA-256
+# Calculate original dataset SHA-256
 
 data_hash = hashlib.sha256(
     raw_path.read_bytes()
 ).hexdigest()
 
 
-# 3. Split dataset
+# Split dataset
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -56,7 +56,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 
-# 4. Preprocessing
+# Preprocessing
 
 numeric_pipeline = Pipeline([
     ("imputer", SimpleImputer(strategy="median")),
@@ -77,7 +77,7 @@ preprocessor = ColumnTransformer([
 ])
 
 
-# 5. Linear Regression configurations
+# Linear Regression configurations
 
 models = {
     "Linear_Default": LinearRegression(),
@@ -92,7 +92,7 @@ models = {
 }
 
 
-# 6. MLflow setup
+# MLflow setup
 
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
 
@@ -101,7 +101,7 @@ mlflow.set_experiment(
 )
 
 
-# 7. Train and compare models
+# Train and compare models
 
 for name, estimator in models.items():
 
@@ -171,7 +171,7 @@ for name, estimator in models.items():
         print("Model URI:", model_info.model_uri)
 
 
-# 8. Display training summary
+# Display training summary
 
 print("\nALL THREE EXPERIMENTS COMPLETED")
 print("-------------------------------")
