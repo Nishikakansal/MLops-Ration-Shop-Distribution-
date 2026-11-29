@@ -94,7 +94,7 @@ models = {
 
 # MLflow setup
 
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
+mlflow.set_tracking_uri("sqlite:///mlflow_local.db")
 
 mlflow.set_experiment(
     params["training"]["experiment_name"]
