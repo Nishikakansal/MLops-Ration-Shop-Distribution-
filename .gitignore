@@ -8,3 +8,7 @@ data/processed/
 .check/
 docs/
 .DS_Store
+
+mlflow_local.db
+mlflow.db
+mlflow_local.db
