@@ -41,22 +41,22 @@ tracking:
   experiment_name: "mp248-ration-shop"
   best_run_id: "c04411ac229144db966603ceb655eaa6"
   registered_model_name: "mp248-grain-predictor"
-  champion_version: 1
+  champion_version: 2
 
 monitoring:
   psi:                     # cleaned train.csv vs later.csv, 10 bins
-    cards_attached: null
-    working_hours: null
-    biometric_failures: null
-    temp_c: null
-    stock_kg_morning: null
-    days_to_month_end: null
-  most_drifted_feature: null
+    cards_attached: 0.0371
+    working_hours: 0.0189
+    biometric_failures: 0.0272
+    temp_c: 5.304
+    stock_kg_morning: 0.0564
+    days_to_month_end: 0.0373
+  most_drifted_feature: "temp_c"
   mae_by_group:            # v1 on later.csv, per value of block
-    'Block North': null
-    'Block South': null
-    'Block East': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+    'Block North': 226.053
+    'Block South': 86.7243
+    'Block East': 87.335
+  worst_served_group: "Block North"
+  mae_v1_on_check: 143.052    # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: 127.865    # v2 on the same rows
+  decision: "promote"           # promote or keep
